@@ -337,6 +337,27 @@
         >
           Mi estilo
         </button>
+        <button
+          type="button"
+          data-filter="Selships"
+          class="filter-btn px-4 py-2 rounded-md text-xs sm:text-sm tracking-[0.1em] uppercase border border-neutral-800 bg-black text-neutral-300 hover:border-neutral-500 hover:text-white transition-colors"
+        >
+          Selships
+        </button>
+        <button
+          type="button"
+          data-filter="Diseños de personajes"
+          class="filter-btn px-4 py-2 rounded-md text-xs sm:text-sm tracking-[0.1em] uppercase border border-neutral-800 bg-black text-neutral-300 hover:border-neutral-500 hover:text-white transition-colors"
+        >
+          Diseños de personajes
+        </button>
+        <button
+          type="button"
+          data-filter="Ficha de personajes"
+          class="filter-btn px-4 py-2 rounded-md text-xs sm:text-sm tracking-[0.1em] uppercase border border-neutral-800 bg-black text-neutral-300 hover:border-neutral-500 hover:text-white transition-colors"
+        >
+          Ficha de personajes
+        </button>
       </nav>
 
       <!-- Illustration Grid (No text/captions/descriptions underneath images) -->
@@ -1431,39 +1452,69 @@
       }
 
       /**
-       * Artwork data representing Estilo FHS illustrations (also visible under "Todo").
-       * Rendered purely as clean artwork cards with NO text, captions, or descriptions below them.
+       * Artwork data representing all gallery categories.
+       * Each artwork supports multiple categories while appearing once in "Todo".
        */
       const ARTWORKS = [
         {
           id: 'art-1',
-          category: 'Estilo FHS',
+          categories: ['Estilo FHS'],
           imageUrl: 'https://i.postimg.cc/HkYBVGLB/bvvvb.jpg',
           alt: 'Ilustración Estilo FHS 1'
         },
         {
           id: 'art-2',
-          category: 'Estilo FHS',
+          categories: ['Estilo FHS'],
           imageUrl: 'https://i.postimg.cc/yxCTKt5Y/Captura-de-pantalla-(115).png',
           alt: 'Ilustración Estilo FHS 2'
         },
         {
           id: 'art-3',
-          category: 'Estilo FHS',
+          categories: ['Estilo FHS'],
           imageUrl: 'https://i.postimg.cc/kMWcsM62/poster-tresm.png',
           alt: 'Ilustración Estilo FHS 3'
         },
         {
           id: 'art-4',
-          category: 'Estilo FHS',
+          categories: ['Estilo FHS', 'Fanart'],
           imageUrl: 'https://i.postimg.cc/VLRFy7FM/pudin-duplicate-1.png',
-          alt: 'Ilustración Estilo FHS 4'
+          alt: 'Ilustración Estilo FHS y Fanart'
         },
         {
           id: 'art-5',
-          category: 'Estilo FHS',
+          categories: ['Estilo FHS'],
           imageUrl: 'https://i.postimg.cc/dVNm3Lpc/marta-audiciones.png',
           alt: 'Ilustración Estilo FHS 5'
+        },
+        {
+          id: 'art-6',
+          categories: ['Fanart'],
+          imageUrl: 'https://i.postimg.cc/XJvH04SG/pn-lo.jpg',
+          alt: 'Ilustración Fanart'
+        },
+        {
+          id: 'art-7',
+          categories: ['Mi estilo', 'Selships', 'Diseños de personajes'],
+          imageUrl: 'https://i.postimg.cc/m2VPPs0V/comi.png',
+          alt: 'Ilustración Mi estilo, Selships y Diseños de personajes'
+        },
+        {
+          id: 'art-8',
+          categories: ['Mi estilo', 'Diseños de personajes'],
+          imageUrl: 'https://i.postimg.cc/mkmTgbtQ/reina-victoria.png',
+          alt: 'Ilustración Reina Victoria'
+        },
+        {
+          id: 'art-9',
+          categories: ['Diseños de personajes'],
+          imageUrl: 'https://i.postimg.cc/gjm00Ss1/my-man-2.png',
+          alt: 'Diseño de personaje'
+        },
+        {
+          id: 'art-10',
+          categories: ['Ficha de personajes'],
+          imageUrl: 'https://i.postimg.cc/QMZZsB0S/fiicha-1.jpg',
+          alt: 'Ficha de personaje'
         }
       ];
 
@@ -1616,7 +1667,7 @@
         visibleArtworks =
           selectedCategory === 'Todo'
             ? ARTWORKS.slice()
-            : ARTWORKS.filter((item) => item.category === selectedCategory);
+            : ARTWORKS.filter((item) => Array.isArray(item.categories) && item.categories.includes(selectedCategory));
 
         grid.innerHTML = '';
         visibleArtworks.forEach((artwork, idx) => {
