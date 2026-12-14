@@ -697,8 +697,8 @@
             {
               id: 'watercolor',
               label: 'B. PINTADO: TIPO ACUARELA',
-              title: 'PINTADO — TIPO ACUARELA',
-              subtitle: '',
+              title: '',
+              subtitle: 'Este tipo de pintado tiene una tarifa diferente a la de las ilustraciones estándar. Por eso, sus precios se muestran en una sección independiente.',
               referenceImage: 'https://i.postimg.cc/N0tC8ybc/OK.png',
               referenceAlt: 'Referencia de Pintado Tipo Acuarela: Sketch + Base, Sketch + Detallado y Lineart + Detallado',
               categories: [
@@ -738,7 +738,7 @@
           subtitle: '¿Quieres encargar una ilustración?',
           intro: 'Envíame tu idea, referencias visuales y el tipo de ilustración que deseas a través de mi correo o redes sociales habilitadas.',
           emailSectionTitle: 'Correo electrónico',
-          emailStatus: 'Correo electrónico pendiente de configuración.',
+          emailAddress: 'amesumi585@gmail.com',
           socials: [
             {
               id: 'instagram',
@@ -932,10 +932,22 @@
         if (id === 'mercadopago') {
           return `
             <div class="w-12 h-12 rounded-md border border-neutral-800 bg-neutral-950 flex items-center justify-center shrink-0">
-              <svg class="w-7 h-7 text-[#009EE3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <ellipse cx="12" cy="12" rx="10" ry="6.5" />
-                <path d="M7.5 12.2c1.4-1.4 2.8-1.4 4.5 0 1.7 1.4 3.1 1.4 4.5 0" />
-                <path d="M9 10.5l3 2.5 3-2.5" />
+              <svg class="w-9 h-9" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Outer dark blue outline & lower shadow -->
+                <ellipse cx="32" cy="23.5" rx="28" ry="17.5" fill="#0B1B7A" />
+                <!-- Main cyan oval -->
+                <ellipse cx="32" cy="21" rx="27" ry="16" fill="#00B1EA" stroke="#0B1B7A" stroke-width="2.4" />
+                <!-- Left & right white cuffs / sleeves -->
+                <path d="M8.5 14.2L19.5 18.2L16.8 25.6L6.2 21.2C6.6 18.6 7.4 16.2 8.5 14.2Z" fill="#FFFFFF" stroke="#0B1B7A" stroke-width="2.1" stroke-linejoin="round" />
+                <path d="M55.5 14.2L44.5 18.2L47.2 25.6L57.8 21.2C57.4 18.6 56.6 16.2 55.5 14.2Z" fill="#FFFFFF" stroke="#0B1B7A" stroke-width="2.1" stroke-linejoin="round" />
+                <!-- Clasped hands -->
+                <path d="M19.2 18.4C22.4 16.4 26.2 15.2 29.8 15.4L34.5 15.2C38.2 15.1 41.5 16.5 44.5 18.4L46.8 24.8L41.8 29.8C40.7 30.9 39 30.8 38 29.7L36.2 27.8L34.2 29.8C33.1 30.9 31.4 30.9 30.3 29.8L28.5 28L26.7 29.8C25.6 30.9 23.9 30.9 22.8 29.8L17.2 24.4L19.2 18.4Z" fill="#FFFFFF" stroke="#0B1B7A" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Thumb & interlocking fingers detail -->
+                <path d="M35.2 15.4C31.8 15.3 28.4 16.8 25.8 19.3C24.7 20.4 24.8 22.1 26 23C27.1 23.8 28.7 23.6 29.7 22.6L32.4 20.1L40.4 27.6" stroke="#0B1B7A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Bottom finger knuckles -->
+                <circle cx="21.2" cy="27.2" r="2.2" fill="#FFFFFF" stroke="#0B1B7A" stroke-width="1.9" />
+                <circle cx="24.5" cy="29.4" r="2.2" fill="#FFFFFF" stroke="#0B1B7A" stroke-width="1.9" />
+                <circle cx="28" cy="31.1" r="2.1" fill="#FFFFFF" stroke="#0B1B7A" stroke-width="1.9" />
               </svg>
             </div>
           `;
@@ -1275,7 +1287,7 @@
        * Stage 05: Contacto directo
        */
       function renderStage5Html() {
-        const { title, subtitle, intro, emailSectionTitle, emailStatus, socials } = COMMISSIONS_CONFIG.stage5;
+        const { title, subtitle, intro, emailSectionTitle, emailAddress, socials } = COMMISSIONS_CONFIG.stage5;
 
         const socialsHtml = socials
           .map(
@@ -1324,13 +1336,24 @@
             </div>
 
             <!-- Email Status Section -->
-            <div class="mb-6 p-5 sm:p-6 rounded-md border border-neutral-900 bg-neutral-950/60">
-              <h3 class="text-xs sm:text-sm font-medium tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
-                ${emailSectionTitle}
-              </h3>
-              <p class="text-xs sm:text-sm text-neutral-400 italic">
-                ${emailStatus}
-              </p>
+            <div class="mb-6 p-5 sm:p-6 rounded-md border border-neutral-800 bg-neutral-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-xs sm:text-sm font-medium tracking-[0.14em] text-neutral-400 uppercase mb-1">
+                  ${emailSectionTitle}
+                </h3>
+                <a
+                  href="mailto:${emailAddress}"
+                  class="text-sm sm:text-base font-medium text-white hover:underline break-all"
+                >
+                  ${emailAddress}
+                </a>
+              </div>
+              <a
+                href="mailto:${emailAddress}"
+                class="inline-flex items-center justify-center px-4 py-2.5 rounded-md border border-neutral-700 bg-black text-white hover:border-white hover:bg-neutral-900 transition-colors text-xs font-medium tracking-[0.1em] uppercase shrink-0"
+              >
+                Enviar correo →
+              </a>
             </div>
 
             <!-- Social Media Contact Cards -->
