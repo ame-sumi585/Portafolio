@@ -739,6 +739,7 @@
           intro: 'Envíame tu idea, referencias visuales y el tipo de ilustración que deseas a través de mi correo o redes sociales habilitadas.',
           emailSectionTitle: 'Correo electrónico',
           emailAddress: 'amesumi585@gmail.com',
+          emailComposeUrl: 'https://mail.google.com/mail/u/0/#inbox?compose=DmwnWsCSnnbMRgSlLSlwPRMxrbxlKPPPRMCjgcHkKztvnfVxHsfcTZJrjTPsCljlGdwLwwqBmbQB',
           socials: [
             {
               id: 'instagram',
@@ -1287,7 +1288,7 @@
        * Stage 05: Contacto directo
        */
       function renderStage5Html() {
-        const { title, subtitle, intro, emailSectionTitle, emailAddress, socials } = COMMISSIONS_CONFIG.stage5;
+        const { title, subtitle, intro, emailSectionTitle, emailAddress, emailComposeUrl, socials } = COMMISSIONS_CONFIG.stage5;
 
         const socialsHtml = socials
           .map(
@@ -1342,18 +1343,31 @@
                   ${emailSectionTitle}
                 </h3>
                 <a
-                  href="mailto:${emailAddress}"
+                  href="${emailComposeUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="text-sm sm:text-base font-medium text-white hover:underline break-all"
                 >
                   ${emailAddress}
                 </a>
               </div>
-              <a
-                href="mailto:${emailAddress}"
-                class="inline-flex items-center justify-center px-4 py-2.5 rounded-md border border-neutral-700 bg-black text-white hover:border-white hover:bg-neutral-900 transition-colors text-xs font-medium tracking-[0.1em] uppercase shrink-0"
-              >
-                Enviar correo →
-              </a>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  data-action="copy-email"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-neutral-700 bg-neutral-900 text-neutral-200 hover:border-white hover:text-white transition-colors text-xs font-medium tracking-[0.1em] uppercase cursor-pointer"
+                >
+                  <span>Copiar</span>
+                </button>
+                <a
+                  href="${emailComposeUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-4 py-2.5 rounded-md border border-white bg-white text-black hover:bg-neutral-200 transition-colors text-xs font-medium tracking-[0.1em] uppercase"
+                >
+                  Enviar correo →
+                </a>
+              </div>
             </div>
 
             <!-- Social Media Contact Cards -->
@@ -1364,6 +1378,33 @@
             ${renderBottomNavigation(5)}
           </section>
         `;
+      }
+
+      /**
+       * Copies the configured email address using a temporary input fallback compatible with iframes.
+       */
+      function copyEmailToClipboard(text, btnEl) {
+        try {
+          const tempInput = document.createElement('input');
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          tempInput.setSelectionRange(0, 99999);
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          if (btnEl) {
+            const labelSpan = btnEl.querySelector('span');
+            if (labelSpan) {
+              labelSpan.textContent = '¡Copiado!';
+              setTimeout(() => {
+                labelSpan.textContent = 'Copiar';
+              }, 2000);
+            }
+          }
+        } catch (err) {
+          // Silent fallback if copy is blocked
+        }
       }
 
       /**
@@ -1411,6 +1452,13 @@
         }
 
         // Bind bottom navigation actions
+        const copyEmailBtn = container.querySelector('[data-action="copy-email"]');
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', () => {
+            copyEmailToClipboard(COMMISSIONS_CONFIG.stage5.emailAddress, copyEmailBtn);
+          });
+        }
+
         const backToGalleryBtn = container.querySelector('[data-action="back-to-gallery"]');
         if (backToGalleryBtn) {
           backToGalleryBtn.addEventListener('click', closeCommissionsView);
